@@ -1,5 +1,8 @@
 #include <iostream>
 
+//链表不宜使用智能指针，故全篇使用裸指针解决
+//后续其他链表形式全部同理
+
 class Node
 {
     public:
@@ -10,6 +13,9 @@ class Node
     Node *next_;
 };
 
+
+//因为单向链表是基础我们多实现一点功能
+//后续其他类型仅实现最基础的插入元素
 class Clink
 {
     public:
@@ -401,7 +407,6 @@ class Clink
     Node *head_;
 };
 
-//链表不宜使用智能指针，故全篇使用裸指针解决
 int main()
 {
     Clink c;
