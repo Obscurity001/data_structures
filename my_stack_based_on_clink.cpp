@@ -1,5 +1,5 @@
 #include <iostream>
-
+#include <stdexcept>
 struct Node
 {
     int val_;

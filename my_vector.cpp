@@ -149,6 +149,7 @@ class my_array
 
         delete[] mp_array;
         mp_array=new_array;
+        m_cap=new_cap;
     */
     private:
     int m_cap;

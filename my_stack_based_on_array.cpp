@@ -1,11 +1,11 @@
 #include <iostream>
-
+#include <stdexcept>
 class m_stack
 {
     public:
     m_stack (int size=10):m_cap(size)
     {
-        if (size<0)
+        if (size<=0)
         {
             throw std::runtime_error("无效栈容量");
         }
@@ -14,7 +14,7 @@ class m_stack
 
     ~m_stack ()
     {
-        delete mp_stack;
+        delete[] mp_stack;
         mp_stack=nullptr;
     }
 
@@ -40,6 +40,11 @@ class m_stack
 
     int top () const
     {
+        if (m_top==0)
+        {
+            throw std::runtime_error("已经完了。。。");
+        }
+
         return mp_stack[m_top-1];
     }
 
@@ -54,13 +59,14 @@ class m_stack
         int new_cap=m_cap*2;
         int *new_stack= new int[new_cap];
 
-        for (int i=0;i<m_cap;i++)
+        for (int i=0;i<m_top;i++)
         {
             new_stack[i]=mp_stack[i];
         }
 
-        delete mp_stack;
+        delete[] mp_stack;
         mp_stack=new_stack;
+        m_cap=new_cap;
     }
 
     private:

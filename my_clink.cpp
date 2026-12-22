@@ -1,5 +1,5 @@
 #include <iostream>
-
+#include <stdexcept>
 //链表不宜使用智能指针，故全篇使用裸指针解决
 //后续其他链表形式全部同理
 
